@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор возраста онлайн</title>
+    <meta name="description" content="Калькулятор возраста онлайн: узнай свой возраст через любое количество лет. Бесплатно и быстро!">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 50px;
+            background: linear-gradient(to bottom, #c9f1ff, #ffffff);
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        input, button {
+            margin: 10px;
+            padding: 10px;
+            font-size: 16px;
+        }
+        button {
+            cursor: pointer;
+            background: #0078ff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #005fcc;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🧮 Калькулятор возраста</h1>
+        <p>Введи данные:</p>
+        <input id="age" type="number" placeholder="Сколько тебе лет?"> <br>
+        <input id="plus" type="number" placeholder="Через сколько лет?"> <br>
+        <button onclick="calculate()">Посчитать</button>
+        <h2 id="result"></h2>
+    </div>
+
+    <script>
+        function calculate() {
+            let age = parseInt(document.getElementById("age").value);
+            let plus = parseInt(document.getElementById("plus").value);
+            let currentYear = new Date().getFullYear();
+            let futureYear = currentYear + plus;
+            let futureAge = age + plus;
+
+            if (isNaN(age) || isNaN(plus)) {
+                document.getElementById("result").innerText = "❌ Пожалуйста, введи оба числа!";
+                return;
+            }
+
+            let message = Через ${plus} лет (${futureYear} год) тебе будет ${futureAge} лет.;
+
+            if (futureAge >= 100) {
+                message += " 🎉 Вау! Юбилей!";
+            } else if (futureAge < 18) {
+                message += " 👶 Ты всё ещё подросток!";
+            } else {
+                message += " 💪 Ты взрослый!";
+            }
+
+            document.getElementById("result").innerText = message;
+        }
+    </script>
+</body>
+</html>
